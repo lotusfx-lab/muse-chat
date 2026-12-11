@@ -40,7 +40,7 @@ OPENAI_BASE_URL=https://openrouter.ai/api/v1 OPENAI_MODEL=…      npm start   #
 
 **2. CLI flags**: `npm run chat -- --base-url http://localhost:11434/v1 --model llama3.1 "hi"` (or set `OPENAI_API_KEY`).
 
-**3. Browser "Direct API" mode**: open **⚙ Settings** in the web UI, choose *Direct API*, paste your base URL + key. The key is stored only in your browser's local storage and sent only to the provider you chose.
+**3. Browser "Direct API" mode**: open **⚙ Settings** in the web UI, pick a provider preset (OpenRouter free / OpenAI / Groq / local Ollama — this fills the base URL + model and switches to Direct mode), paste your key, and save. The key is stored only in your browser's local storage and sent only to the provider you chose — this is how the static GitHub Pages site reaches a live model.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -68,7 +68,7 @@ The server and CLI also auto-load a local `.env` file in the project root if one
 
 ## Deploy
 
-- **GitHub Pages** (demo/direct modes): already wired up — `.github/workflows/pages.yml` publishes `public/` on every push to `main`. Enable *Settings → Pages → Source: GitHub Actions* once. Full live answers on Pages work via *Direct API* mode (bring-your-own-key).
+- **GitHub Pages** (demo/direct modes): already wired up — `.github/workflows/pages.yml` publishes `public/` on every push to `main`. Enable *Settings → Pages → Source: GitHub Actions* once. Full live answers on Pages work via *Direct API* mode with the built-in provider presets (bring-your-own-key; static hosting cannot hold a server secret).
 - **Docker**: `docker build -t muse-chat . && docker run -p 8080:8080 -e OPENAI_API_KEY=sk-… muse-chat` (see `Dockerfile` / `docker-compose.yml`).
 - **Any static host** (Netlify, Vercel, Cloudflare Pages…): serve the `public/` folder; use Direct API mode or point it at a deployed Muse Chat server.
 - **Anywhere Node 18+ runs**: `npm start`. The server has zero dependencies and no native modules, so it also runs happily in Termux on Android.

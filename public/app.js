@@ -7,6 +7,14 @@ const DEFAULT_SYSTEM_PROMPT =
   "Answer clearly. Use short paragraphs and lists when helpful. " +
   "If you are unsure about something, say so instead of guessing.";
 
+// One-click provider presets for Direct (bring-your-own-key) mode.
+const PRESETS = {
+  openrouter: { baseUrl: "https://openrouter.ai/api/v1", model: "meta/muse-ember-1.1:free" },
+  openai: { baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+  groq: { baseUrl: "https://api.groq.com/openai/v1", model: "llama-3.1-8b-instant" },
+  ollama: { baseUrl: "http://localhost:11434/v1", model: "llama3.1" },
+};
+
 const SETTINGS_KEY = "muse-chat-settings";
 const HISTORY_KEY = "muse-chat-history";
 const THEME_KEY = "muse-chat-theme";
@@ -21,6 +29,7 @@ const els = {
   status: $("statusLine"),
   settingsPanel: $("settingsPanel"),
   mode: $("modeSelect"),
+  preset: $("presetSelect"),
   baseUrl: $("baseUrlInput"),
   apiKey: $("apiKeyInput"),
   model: $("modelInput"),
@@ -30,6 +39,7 @@ const els = {
 const settings = Object.assign(
   {
     mode: "auto", // auto | server | direct | demo
+    preset: "custom",
     baseUrl: "https://api.openai.com/v1",
     apiKey: "",
     model: "gpt-4o-mini",
@@ -336,7 +346,7 @@ async function probeServer() {
 
 function updateStatus(serverInfo) {
   const mode = effectiveMode();
-  const label = { server: "Muse Chat server", direct: `Direct · ${settings.model}`, demo: "Offline demo — no key needed" }[mode];
+  const label = { server: "Muse Chat server", direct: `Direct · ${settings.model}`, demo: "Offline demo — add a key in Settings for live chat" }[mode];
   setStatus(serverInfo?.model && mode === "server" ? `${label} · ${serverInfo.model}` : label);
 }
 
@@ -344,6 +354,7 @@ function updateStatus(serverInfo) {
 
 function loadSettingsUI() {
   els.mode.value = settings.mode;
+  els.preset.value = settings.preset || "custom";
   els.baseUrl.value = settings.baseUrl;
   els.apiKey.value = settings.apiKey;
   els.model.value = settings.model;
@@ -351,8 +362,21 @@ function loadSettingsUI() {
 }
 
 $("settingsBtn").addEventListener("click", () => els.settingsPanel.classList.toggle("hidden"));
+
+els.preset.addEventListener("change", () => {
+  const preset = PRESETS[els.preset.value];
+  if (!preset) return;
+  els.baseUrl.value = preset.baseUrl;
+  els.model.value = preset.model;
+  els.mode.value = "direct";
+});
+// Hand-editing the endpoint/model means it's no longer exactly a preset.
+for (const field of [els.baseUrl, els.model]) {
+  field.addEventListener("input", () => { els.preset.value = "custom"; });
+}
 $("saveSettingsBtn").addEventListener("click", () => {
   settings.mode = els.mode.value;
+  settings.preset = els.preset.value;
   settings.baseUrl = els.baseUrl.value.trim() || "https://api.openai.com/v1";
   settings.apiKey = els.apiKey.value.trim();
   settings.model = els.model.value.trim() || "gpt-4o-mini";

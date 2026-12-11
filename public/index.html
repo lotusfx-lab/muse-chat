@@ -40,6 +40,17 @@
         <small>Demo mode works anywhere — including GitHub Pages with no backend.</small>
       </div>
       <div class="field">
+        <label for="presetSelect">Provider preset (Direct mode)</label>
+        <select id="presetSelect">
+          <option value="custom">Custom</option>
+          <option value="openrouter">OpenRouter — free models</option>
+          <option value="openai">OpenAI</option>
+          <option value="groq">Groq</option>
+          <option value="ollama">Ollama (local)</option>
+        </select>
+        <small>Picking a preset fills the base URL + model below and switches to Direct mode. Your key stays in this browser only.</small>
+      </div>
+      <div class="field">
         <label for="baseUrlInput">API base URL</label>
         <input id="baseUrlInput" type="url" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false">
         <small>Any OpenAI-compatible endpoint: OpenAI, Ollama (<code>http://localhost:11434/v1</code>), OpenRouter, Groq…</small>
@@ -64,7 +75,7 @@
       <div id="emptyState" class="empty-state">
         <div class="empty-logo" aria-hidden="true">✦</div>
         <h2>How can I help?</h2>
-        <p>Muse Chat runs in demo mode until you connect a model — the web UI, the server, the CLI and Telegram all share one engine.</p>
+        <p>Muse Chat runs in demo mode until you connect a model. For live chat anywhere (including this hosted page): open Settings → pick the OpenRouter free preset → paste a free API key. The web UI, server, CLI and Telegram all share one engine.</p>
         <div class="chips">
           <button class="chip" type="button">Hello! Who are you?</button>
           <button class="chip" type="button">What can you do?</button>
