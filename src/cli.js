@@ -12,6 +12,7 @@ import { stdin as input, stdout as output } from "node:process";
 
 import { streamChat, DEFAULT_SYSTEM_PROMPT } from "./core.js";
 import { createProvider, providerFromEnv } from "./providers.js";
+import { loadEnvFile } from "./env.js";
 
 const HELP = `Muse Chat (CLI)
 
@@ -79,6 +80,7 @@ async function ask(provider, history, { systemPrompt, echoUser = true, out = out
 }
 
 async function main(argv = process.argv.slice(2)) {
+  loadEnvFile(new URL("../.env", import.meta.url));
   let options;
   try {
     options = parseArgs(argv);

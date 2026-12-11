@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 
 import { chat, streamChat, validateMessages, DEFAULT_SYSTEM_PROMPT } from "./core.js";
 import { providerFromEnv } from "./providers.js";
+import { loadEnvFile } from "./env.js";
 import { handleTelegramUpdate, createTelegramSender, parseTelegramUpdate } from "./telegram.js";
 
 const VERSION = "1.0.0";
@@ -220,6 +221,7 @@ export function createServer({
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
+  loadEnvFile(join(fileURLToPath(new URL("..", import.meta.url)), ".env"));
   const provider = providerFromEnv();
   const port = Number(process.env.PORT || 8080);
   const host = process.env.HOST || "0.0.0.0";
