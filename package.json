@@ -19,7 +19,7 @@
     "dev": "node --watch src/server.js",
     "chat": "node src/cli.js",
     "demo": "AI_PROVIDER=mock node src/server.js",
-    "test": "node --test test/",
+    "test": "node --test test/core.test.js test/providers.test.js test/server.test.js test/telegram.test.js test/cli.test.js",
     "check": "node --check src/core.js && node --check src/providers.js && node --check src/server.js && node --check src/cli.js && node --check src/telegram.js && node --check public/app.js"
   }
 }
