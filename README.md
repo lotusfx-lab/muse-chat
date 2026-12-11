@@ -56,7 +56,7 @@ OPENAI_BASE_URL=https://openrouter.ai/api/v1 OPENAI_MODEL=…      npm start   #
 
 With no key and no custom base URL, Muse Chat automatically uses the offline demo provider — great for trying the UI and for tests/CI.
 
-The server and CLI also auto-load a local `.env` file in the project root if one exists (see `.env.example`; `.env` is gitignored — existing shell variables always take precedence). Free-tier example with [OpenRouter](https://openrouter.ai): set `OPENAI_BASE_URL=https://openrouter.ai/api/v1`, your `OPENAI_API_KEY`, and a free model such as `meta-llama/llama-3.3-70b-instruct:free`.
+The server and CLI also auto-load a local `.env` file in the project root if one exists (see `.env.example`; `.env` is gitignored — existing shell variables always take precedence). Free-tier example with [OpenRouter](https://openrouter.ai): set `OPENAI_BASE_URL=https://openrouter.ai/api/v1`, your `OPENAI_API_KEY`, and a free model such as `meta/muse-ember-1.1:free` (check the live `GET /models` list — free offerings rotate, and the no-credit free tier is rate-limited).
 
 ## Telegram
 
