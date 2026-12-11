@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1a">
+  <meta name="description" content="Muse Chat — a platform-agnostic AI chat bot. Runs in any browser, on any server, in the terminal and on Telegram.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Muse Chat</title>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">✦</span>
+        <div>
+          <h1>Muse Chat</h1>
+          <p id="statusLine" class="status">Connecting…</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="themeBtn" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+        <button id="exportBtn" class="icon-btn" type="button" title="Export chat as Markdown" aria-label="Export chat">⭳</button>
+        <button id="clearBtn" class="icon-btn" type="button" title="Clear conversation" aria-label="Clear conversation">⌫</button>
+        <button id="settingsBtn" class="btn btn-ghost" type="button">⚙ Settings</button>
+      </div>
+    </header>
+
+    <section id="settingsPanel" class="settings hidden" aria-label="Settings">
+      <div class="field">
+        <label for="modeSelect">Connection mode</label>
+        <select id="modeSelect">
+          <option value="auto">Auto (server if available, else demo)</option>
+          <option value="server">Muse Chat server (/api/chat)</option>
+          <option value="direct">Direct API (bring your own key)</option>
+          <option value="demo">Offline demo (no key, no network)</option>
+        </select>
+        <small>Demo mode works anywhere — including GitHub Pages with no backend.</small>
+      </div>
+      <div class="field">
+        <label for="baseUrlInput">API base URL</label>
+        <input id="baseUrlInput" type="url" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false">
+        <small>Any OpenAI-compatible endpoint: OpenAI, Ollama (<code>http://localhost:11434/v1</code>), OpenRouter, Groq…</small>
+      </div>
+      <div class="field">
+        <label for="apiKeyInput">API key (direct mode only)</label>
+        <input id="apiKeyInput" type="password" placeholder="sk-…" autocomplete="off">
+        <small>Stored only in your browser's local storage. Never sent to the Muse Chat server.</small>
+      </div>
+      <div class="field">
+        <label for="modelInput">Model</label>
+        <input id="modelInput" type="text" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="systemInput">System prompt</label>
+        <textarea id="systemInput" rows="3"></textarea>
+      </div>
+      <button id="saveSettingsBtn" class="btn btn-primary" type="button">Save settings</button>
+    </section>
+
+    <main id="chatLog" class="chat-log" aria-live="polite">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-logo" aria-hidden="true">✦</div>
+        <h2>How can I help?</h2>
+        <p>Muse Chat runs in demo mode until you connect a model — the web UI, the server, the CLI and Telegram all share one engine.</p>
+        <div class="chips">
+          <button class="chip" type="button">Hello! Who are you?</button>
+          <button class="chip" type="button">What can you do?</button>
+          <button class="chip" type="button">Explain platform-agnostic software</button>
+          <button class="chip" type="button">Help me write a haiku about autumn</button>
+        </div>
+      </div>
+    </main>
+
+    <form id="composer" class="composer">
+      <div class="composer-box">
+        <textarea id="input" rows="1" placeholder="Message Muse…" aria-label="Message Muse"></textarea>
+        <button id="sendBtn" class="send-btn" type="submit" title="Send (Enter)" aria-label="Send message">➤</button>
+      </div>
+      <p class="hint">Enter to send · Shift+Enter for a new line · Muse can make mistakes — check important answers.</p>
+    </form>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

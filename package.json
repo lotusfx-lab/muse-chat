@@ -1,0 +1,25 @@
+{
+  "name": "muse-chat",
+  "version": "1.0.0",
+  "description": "Muse Chat — a platform-agnostic AI chat bot. Runs in any browser, on any Node server or Docker host, in the terminal (CLI), and via a Telegram webhook. Works with any OpenAI-compatible AI provider, plus a built-in offline demo mode that needs no API key.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "ai", "chatbot", "chat", "openai", "ollama", "llm", "telegram", "cli", "pwa", "platform-agnostic"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "src/server.js",
+  "bin": {
+    "muse-chat": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "chat": "node src/cli.js",
+    "demo": "AI_PROVIDER=mock node src/server.js",
+    "test": "node --test test/",
+    "check": "node --check src/core.js && node --check src/providers.js && node --check src/server.js && node --check src/cli.js && node --check src/telegram.js && node --check public/app.js"
+  }
+}

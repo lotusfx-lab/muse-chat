@@ -1,0 +1,12 @@
+services:
+  muse-chat:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Set OPENAI_API_KEY (and optionally OPENAI_BASE_URL / OPENAI_MODEL)
+      # for live AI answers. Without a key it runs in offline demo mode.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+    restart: unless-stopped
